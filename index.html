@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>For My Light in the Darkness</title>
+ <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&display=swap" rel="stylesheet">
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Cormorant Garamond', serif;
+ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+ min-height: 100vh;
+ overflow-x: hidden;
+ color: #fff;
+ }
+
+ /* Floating particles */
+ .particles {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ overflow: hidden;
+ z-index: 1;
+ }
+
+ .particle {
+ position: absolute;
+ width: 4px;
+ height: 4px;
+ background: rgba(255, 215, 0, 0.6);
+ border-radius: 50%;
+ animation: float 15s infinite;
+ box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+ }
+
+ @keyframes float {
+ 0%, 100% {
+ transform: translateY(100vh) rotate(0deg);
+ opacity: 0;
+ }
+ 10% {
+ opacity: 1;
+ }
+ 90% {
+ opacity: 1;
+ }
+ 100% {
+ transform: translateY(-100vh) rotate(720deg);
+ opacity: 0;
+ }
+ }
+
+ /* Main container */
+ .container {
+ position: relative;
+ z-index: 10;
+ max-width: 900px;
+ margin: 0 auto;
+ padding: 40px 20px;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ }
+
+ /* Header section */
+ .header {
+ text-align: center;
+ margin-bottom: 50px;
+ opacity: 0;
+ animation: fadeInDown 2s ease-out forwards;
+ }
+
+ .heart {
+ font-size: 60px;
+ color: #e94560;
+ animation: heartbeat 1.5s ease-in-out infinite;
+ display: inline-block;
+ margin-bottom: 20px;
+ filter: drop-shadow(0 0 20px rgba(233, 69, 96, 0.6));
+ }
+
+ @keyframes heartbeat {
+ 0%, 100% { transform: scale(1); }
+ 50% { transform: scale(1.2); }
+ }
+
+ h1 {
+ font-family: 'Dancing Script', cursive;
+ font-size: 3.5em;
+ color: #ffd700;
+ text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+ margin-bottom: 10px;
+ letter-spacing: 2px;
+ }
+
+ .subtitle {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.3em;
+ color: #e94560;
+ font-style: italic;
+ opacity: 0.9;
+ }
+
+ /* Content cards */
+ .content {
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ gap: 30px;
+ }
+
+ .card {
+ background: rgba(255, 255, 255, 0.05);
+ backdrop-filter: blur(10px);
+ border: 1px solid rgba(255, 215, 0, 0.2);
+ border-radius: 20px;
+ padding: 40px;
+ text-align: center;
+ opacity: 0;
+ transform: translateY(30px);
+ animation: fadeInUp 1.5s ease-out forwards;
+ box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+ position: relative;
+ overflow: hidden;
+ }
+
+ .card:nth-child(1) { animation-delay: 0.5s; }
+ .card:nth-child(2) { animation-delay: 1s; }
+ .card:nth-child(3) { animation-delay: 1.5s; }
+ .card:nth-child(4) { animation-delay: 2s; }
+
+ .card::before {
+ content: '';
+ position: absolute;
+ top: -50%;
+ left: -50%;
+ width: 200%;
+ height: 200%;
+ background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+ transform: rotate(45deg);
+ animation: shimmer 3s infinite;
+ }
+
+ @keyframes shimmer {
+ 0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+ 100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+ }
+
+ @keyframes fadeInUp {
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ }
+
+ @keyframes fadeInDown {
+ from {
+ opacity: 0;
+ transform: translateY(-30px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ }
+
+ .card h2 {
+ font-family: 'Dancing Script', cursive;
+ font-size: 2.5em;
+ color: #ffd700;
+ margin-bottom: 20px;
+ position: relative;
+ z-index: 1;
+ }
+
+ .card p {
+ font-size: 1.4em;
+ line-height: 1.8;
+ color: #f0f0f0;
+ position: relative;
+ z-index: 1;
+ font-weight: 300;
+ }
+
+ .highlight {
+ color: #e94560;
+ font-weight: 600;
+ font-style: italic;
+ }
+
+ .gold-text {
+ color: #ffd700;
+ font-weight: 600;
+ }
+
+ /* Special section for sacrifice */
+ .sacrifice-card {
+ background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(255, 215, 0, 0.1));
+ border: 2px solid rgba(233, 69, 96, 0.5);
+ transform: scale(1.05);
+ }
+
+ .sacrifice-card h2 {
+ color: #e94560;
+ font-size: 3em;
+ }
+
+ /* Vietnamese touch */
+ .vietnamese-heart {
+ font-size: 2em;
+ margin: 0 10px;
+ animation: pulse 2s infinite;
+ }
+
+ @keyframes pulse {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0.5; }
+ }
+
+ /* Button */
+ .cta-container {
+ margin-top: 50px;
+ text-align: center;
+ opacity: 0;
+ animation: fadeInUp 1.5s ease-out 2.5s forwards;
+ }
+
+ .call-button {
+ display: inline-block;
+ padding: 20px 50px;
+ background: linear-gradient(45deg, #e94560, #ff6b6b);
+ color: white;
+ text-decoration: none;
+ font-family: 'Dancing Script', cursive;
+ font-size: 1.8em;
+ border-radius: 50px;
+ box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+ transition: all 0.3s ease;
+ border: 2px solid rgba(255, 255, 255, 0.2);
+ position: relative;
+ overflow: hidden;
+ }
+
+ .call-button:hover {
+ transform: translateY(-5px) scale(1.05);
+ box-shadow: 0 20px 40px rgba(233, 69, 96, 0.6);
+ }
+
+ .call-button::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+ transition: 0.5s;
+ }
+
+ .call-button:hover::before {
+ left: 100%;
+ }
+
+ /* Responsive */
+ @media (max-width: 768px) {
+ h1 { font-size: 2.5em; }
+ .card { padding: 30px 20px; }
+ .card h2 { font-size: 2em; }
+ .card p { font-size: 1.2em; }
+ .sacrifice-card { transform: scale(1); }
+ }
+
+ /* Glow effect */
+ .glow {
+ position: fixed;
+ width: 300px;
+ height: 300px;
+ background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+ border-radius: 50%;
+ pointer-events: none;
+ z-index: 0;
+ animation: moveGlow 10s infinite alternate;
+ }
+
+ @keyframes moveGlow {
+ 0% { transform: translate(0, 0); }
+ 100% { transform: translate(100px, 100px); }
+ }
+ </style>
+</head>
+<body>
+ <!-- Background effects -->
+ <div class="particles" id="particles"></div>
+ <div class="glow" style="top: 10%; left: 10%;"></div>
+ <div class="glow" style="bottom: 10%; right: 10%; animation-delay: -5s;"></div>
+
+ <div class="container">
+ <!-- Header -->
+ <div class="header">
+ <div class="heart"> </div>
+ <h1>To My Beautiful Girl</h1>
+ <div class="subtitle">From darkness to light, because of you</div>
+ </div>
+
+ <!-- Content Cards -->
+ <div class="content">
+ <div class="card">
+ <h2>I Miss You More Than Words <span class="vietnamese-heart"> </span></h2>
+ <p>
+ Every moment without you feels like an eternity. The distance between us only makes my heart grow fonder, 
+ <span class="highlight">aching to see your smile</span>, to hear your voice, to witness the light that you bring into my world.
+ </p>
+ </div>
+
+ <div class="card">
+ <h2>You Are My Light</h2>
+ <p>
+ Before you, my world was shrouded in shadows. You came into my life like a <span class="gold-text">brilliant sunrise</span>, 
+ scattering the darkness with your love, your laughter, and your beautiful soul. You are the reason I believe in magic.
+ </p>
+ </div>
+
+ <div class="card sacrifice-card">
+ <h2>Everything For Your Smile</h2>
+ <p>
+ I would <span class="highlight">sacrifice everything</span> — every comfort, every convenience, every moment of rest — 
+ just to see your smile light up the screen during our video calls. That smile is worth more to me than all the treasures in the world. 
+ It is my oxygen, my purpose, my greatest joy.
+ </p>
+ </div>
+
+ <div class="card">
+ <h2>Counting the Moments</h2>
+ <p>
+ Until I can hold you in my arms, I will cherish every pixel of your face on my screen. 
+ <span class="gold-text">You are worth every mile, every minute, every sacrifice.</span> 
+ My love for you knows no borders, no time zones, no limits.
+ </p>
+ </div>
+ </div>
+
+ <!-- Call to Action -->
+ <div class="cta-container">
+ <a href="#" class="call-button" onclick="alert('She is going to love this! ')">
+ Call Her Now 
+ </a>
+ <p style="margin-top: 20px; font-style: italic; opacity: 0.8; font-size: 1.1em;">
+ "Em yêu, anh nhớ em nhiều lắm" (I miss you so much, my love)
+ </p>
+ </div>
+ </div>
+
+ <script>
+ // Create floating particles
+ const particlesContainer = document.getElementById('particles');
+ const particleCount = 50;
+
+ for (let i = 0; i < particleCount; i++) {
+ const particle = document.createElement('div');
+ particle.className = 'particle';
+ particle.style.left = Math.random() * 100 + '%';
+ particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+ particle.style.animationDelay = Math.random() * 15 + 's';
+ particle.style.opacity = Math.random() * 0.5 + 0.2;
+ 
+ // Random colors - gold and soft pink
+ const colors = ['rgba(255, 215, 0, 0.6)', 'rgba(233, 69, 96, 0.4)', 'rgba(255, 255, 255, 0.4)'];
+ particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+ particle.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${particle.style.background}`;
+ 
+ particlesContainer.appendChild(particle);
+ }
+
+ // Add parallax effect on mouse move
+ document.addEventListener('mousemove', (e) => {
+ const cards = document.querySelectorAll('.card');
+ const x = (window.innerWidth - e.pageX) / 50;
+ const y = (window.innerHeight - e.pageY) / 50;
+
+ cards.forEach((card, index) => {
+ const speed = (index + 1) * 0.5;
+ card.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`;
+ });
+ });
+
+ // Typewriter effect for the Vietnamese phrase
+ const phrases = [
+ "Em yêu, anh nhớ em nhiều lắm ",
+ "Em là ánh sáng của anh ",
+ "Anh yêu em rất nhiều "
+ ];
+ let phraseIndex = 0;
+ 
+ setInterval(() => {
+ const subtitle = document.querySelector('.subtitle');
+ subtitle.style.opacity = 0;
+ setTimeout(() => {
+ phraseIndex = (phraseIndex + 1) % phrases.length;
+ subtitle.textContent = phrases[phraseIndex];
+ subtitle.style.opacity = 0.9;
+ }, 500);
+ }, 5000);
+ </script>
+</body>
+</html>
